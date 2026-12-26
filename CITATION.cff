@@ -1,0 +1,27 @@
+cff-version: 1.2.0
+message: "Please cite the original LASPI paper when using this implementation."
+title: "LASPI stereo matching in C++"
+type: software
+authors:
+  - family-names: Ghimire
+    given-names: Deepak
+repository-code: "https://github.com/ghimiredhikura/LASPI"
+preferred-citation:
+  type: article
+  title: "LASPI: Hardware friendly LArge-scale stereo matching using Support Point Interpolation"
+  authors:
+    - family-names: Park
+      given-names: Sanghyun
+    - family-names: Ghimire
+      given-names: Deepak
+    - family-names: Kim
+      given-names: Jung-guk
+    - family-names: Han
+      given-names: Youngki
+  journal: "Journal of KIISE"
+  volume: 44
+  issue: 9
+  start: 932
+  end: 945
+  year: 2017
+  doi: "10.5626/JOK.2017.44.9.932"

@@ -1,0 +1,5 @@
+OpenCV 4.10.0 | 4 threads | 194 pairs
+Mean ms: 359.9194 | Median ms: 350.8601 | P95 ms: 478.6058 | pairs/s: 2.7784
+Mask,coverage %,raw MAE px,filled MAE px,>2 px %,>3 px %,>4 px %,>5 px %
+Noc,99.4713,1.6136,1.6653,15.6989,11.3483,8.8796,7.2569
+All,98.6417,1.7336,1.8713,17.0757,12.5819,9.9629,8.2142

@@ -1,10 +1,10 @@
 # LASPI stereo matching
 
-C++17 and OpenCV implementation of Sanghyun Park, Deepak Ghimire, Jung-guk Kim and Youngki Han, [LASPI: Hardware friendly large-scale stereo matching using support point interpolation](https://doi.org/10.5626/JOK.2017.44.9.932), Journal of KIISE 44(9), 932â€“945 (2017). The implementation follows Section 3.2 and Figures 4â€“10 and 14. The original FPGA measurements describe a different platform.
+I designed LASPI and implemented it on a Xilinx Virtex-7 FPGA for real-time vehicle distance estimation. My four-stage pipeline processed 30 stereo pairs per second at 1280 × 720 using parallel matching and a fixed-size interpolation window.
+
+This repository contains my C++17 and OpenCV implementation and an optional refinement with dense matching and edge-aware smoothing.
 
 [Interactive depth maps](https://ghimiredeepak.com.np/case-studies/laspi.html) · [Published paper](https://doi.org/10.5626/JOK.2017.44.9.932) · [Benchmark data](results/benchmark.md)
-
-The 2017 FPGA design processed 1280 × 720 stereo pairs at 30 fps using a four-stage pipeline. This repository contains the CPU implementation and an optional refinement with dense matching and edge-aware smoothing.
 
 | KITTI Stereo 2012 · 194 training pairs | Pairs/s | Coverage | Mean error | Error > 3 px |
 |---|---:|---:|---:|---:|
@@ -49,17 +49,21 @@ On the desktop, the enhanced mode averages 66.99 ms per pair (14.93 pairs/s). On
 Each output folder contains:
 
 - `disparity/` and `supports/` with 16-bit PNGs, in units of 1/256 pixel. Zero indicates unavailable disparity. A valid zero is encoded as 1.
-- `preview/` with six-panel views of four scenes. Disparity colours span 0â€“64 px and error colours 0â€“10 px, with larger values clipped. Black indicates missing data. The error panel uses the filled evaluation copy.
+- `preview/` with six-panel views of four scenes. Disparity colours span 0–64 px and error colours 0–10 px, with larger values clipped. Black indicates missing data. The error panel uses the filled evaluation copy.
 - `metrics.csv` with per-pair counts, stage timings and error measures, and `summary.txt` with aggregate results.
 
 ## Implementation choices
 
-The matcher evaluates candidate points on a 4-pixel grid. It packs four overlapping 5Ã—5 Sobel masks into a 64-byte descriptor and compares them using summed absolute differences. The x64 build uses SSE2 and the ARM64 build uses NEON. A match needs a 5% margin over the second-lowest cost in both directions and a forward/reverse difference below two pixels. Search is bounded to 0â€“254 pixels and the valid image region.
+The matcher evaluates candidate points on a 4-pixel grid. It packs four overlapping 5×5 Sobel masks into a 64-byte descriptor and compares them using summed absolute differences. The x64 build uses SSE2 and the ARM64 build uses NEON. A match needs a 5% margin over the second-lowest cost in both directions and a forward/reverse difference below two pixels. Search is bounded to 0–254 pixels and the valid image region.
 
-Refinement scans a 40Ã—40 window in raster order and retains points with at least five consistent samples, including the centre, within five disparity pixels. The interpolation uses the closest support in each of four 40Ã—40 quadrants (80Ã—80 total, as in Section 3.3.3). It weights by inverse Euclidean distance, using integer weights scaled by 65536 for consistent rounding across CPUs. The grid rounds up to cover partial final rows and columns. An unsupported pixel stays invalid. A 5Ã—5 median filter completes the map. The Sobel scaling, tie handling, centre counting, grid phase and median size are implementation choices. These details can affect agreement with the published numbers.
+Refinement scans a 40×40 window in raster order and retains points with at least five consistent samples, including the centre, within five disparity pixels. The interpolation uses the closest support in each of four 40×40 quadrants (80×80 total, as in Section 3.3.3). It weights by inverse Euclidean distance, using integer weights scaled by 65536 for consistent rounding across CPUs. The grid rounds up to cover partial final rows and columns. An unsupported pixel stays invalid. A 5×5 median filter completes the map. The Sobel scaling, tie handling, centre counting, grid phase and median size are implementation choices. These details can affect agreement with the published numbers.
 
 ## Evaluation
 
 Coverage is measured before background filling, over pixels with ground truth. Raw MAE uses only pixels with a valid prediction. The KITTI devkit rule fills holes in a separate copy, using the smaller of the two enclosing disparities and extending the edge values. The reported MAE and outlier percentages use this copy. Outliers exceed the stated absolute pixel threshold. Each scene contributes equally to the mean. Noc excludes occlusions and All includes them. These are local training-set results.
 
 Timing covers the full estimator, including Sobel, matching, support refinement, interpolation and median filtering. It excludes image I/O, scoring and visualisation. Throughput is the pair count divided by the sum of estimator times. The final benchmark uses one pass with a four-thread limit on each platform. See [results](results/benchmark.md) for the measured comparison.
+
+## Citation
+
+Sanghyun Park, Deepak Ghimire, Jung-guk Kim and Youngki Han. [LASPI: Hardware friendly LArge-scale stereo matching using Support Point Interpolation](https://doi.org/10.5626/JOK.2017.44.9.932). Journal of KIISE 44(9), 932–945, 2017.

@@ -1,6 +1,6 @@
 # LASPI stereo matching
 
-I designed LASPI and implemented it on a Xilinx Virtex-7 FPGA for real-time vehicle distance estimation. My four-stage pipeline processed 30 stereo pairs per second at 1280 × 720 using parallel matching and a fixed-size interpolation window.
+LASPI estimates vehicle distance in real time from stereo images. Its four-stage pipeline on a Xilinx Virtex-7 FPGA processes 30 stereo pairs per second at 1280 × 720 using parallel matching and a fixed-size interpolation window.
 
 The C++17 implementation uses OpenCV. Its enhanced mode adds dense matching and edge-aware smoothing.
 

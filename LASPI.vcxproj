@@ -11,10 +11,10 @@
     <OutDir>$(ProjectDir)bin\</OutDir><IntDir>$(ProjectDir)obj\</IntDir>
   </PropertyGroup>
   <ItemDefinitionGroup>
-    <ClCompile><ExceptionHandling>Sync</ExceptionHandling><LanguageStandard>stdcpp17</LanguageStandard><RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary><Optimization>MaxSpeed</Optimization><AdditionalIncludeDirectories>$(OpenCVRoot)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories><PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
+    <ClCompile><ExceptionHandling>Sync</ExceptionHandling><LanguageStandard>stdcpp17</LanguageStandard><RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary><Optimization>MaxSpeed</Optimization><AdditionalIncludeDirectories>$(ProjectDir)include;$(OpenCVRoot)\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories><PreprocessorDefinitions>NOMINMAX;%(PreprocessorDefinitions)</PreprocessorDefinitions></ClCompile>
     <Link><SubSystem>Console</SubSystem><AdditionalLibraryDirectories>$(OpenCVRoot)\x64\$(OpenCVToolset)\lib;%(AdditionalLibraryDirectories)</AdditionalLibraryDirectories><AdditionalDependencies>opencv_world$(OpenCVVersion).lib;%(AdditionalDependencies)</AdditionalDependencies></Link>
   </ItemDefinitionGroup>
-  <ItemGroup><ClCompile Include="main.cpp"/><ClCompile Include="laspi.cpp"/><ClInclude Include="laspi.hpp"/></ItemGroup>
+  <ItemGroup><ClCompile Include="src\main.cpp"/><ClCompile Include="src\laspi.cpp"/><ClInclude Include="include\laspi.hpp"/></ItemGroup>
   <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
   <Target Name="RuntimeDependencies" AfterTargets="Build"><Copy SourceFiles="$(OpenCVRoot)\x64\$(OpenCVToolset)\bin\opencv_world$(OpenCVVersion).dll" DestinationFolder="$(OutDir)" SkipUnchangedFiles="true"/></Target>
 </Project>

@@ -1,8 +1,8 @@
 #!/bin/sh
 set -eu
-cd "$(dirname "$0")"
+cd "$(dirname "$0")/.."
 g++ -std=c++17 -O3 -DNDEBUG -mcpu=cortex-a53 -I/usr/include/opencv4 \
-    main.cpp laspi.cpp -lopencv_ximgproc -lopencv_calib3d -lopencv_imgcodecs -lopencv_imgproc -lopencv_core -o laspi
+    -Iinclude src/main.cpp src/laspi.cpp -lopencv_ximgproc -lopencv_calib3d -lopencv_imgcodecs -lopencv_imgproc -lopencv_core -o laspi
 (
     while :; do
         printf '%s %s %s %s\n' "$(date -u +%FT%TZ)" "$(vcgencmd measure_temp)" \
